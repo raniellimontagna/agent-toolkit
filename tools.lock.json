@@ -31,24 +31,24 @@
     "graphify": {
       "source": "pypi",
       "package": "graphifyy",
-      "version": "0.9.115"
+      "version": "0.9.123"
     },
     "gsd": {
       "source": "npm",
       "package": "@opengsd/gsd-core",
-      "version": "1.23.0"
+      "version": "1.24.0"
     },
     "agentBrowser": {
       "source": "npm",
       "package": "agent-browser",
-      "version": "0.43.0"
+      "version": "0.45.0"
     },
     "agentSkills": {
       "source": "skills-cli",
       "skillsCli": {
         "source": "npm",
         "package": "skills",
-        "version": "1.9.0"
+        "version": "1.9.1"
       },
       "repositories": {
         "shadcnImprove": {
@@ -59,12 +59,12 @@
         "agentBrowser": {
           "source": "github",
           "repository": "vercel-labs/agent-browser",
-          "ref": "1cc19526f3641c8543d55aa6700e7c55b37ac356"
+          "ref": "f0a98351ec920bd826b22c98dacf8414f04b9832"
         },
         "impeccable": {
           "source": "github",
           "repository": "pbakaus/impeccable",
-          "ref": "b49177d32788f2dc585c42831d845dacf1ebed2c"
+          "ref": "89dd7ea1627fa5a68fc528212293fa9e46ee8972"
         },
         "webDesignGuidelines": {
           "source": "github",
@@ -79,12 +79,12 @@
         "remotionBestPractices": {
           "source": "github",
           "repository": "remotion-dev/skills",
-          "ref": "6f55706d1069e512430582ad86e4e57dc07afe1b"
+          "ref": "a3f4098a2afd0e13f6a6f8c8760e275f75457ea9"
         },
         "mattPocockSkills": {
           "source": "github",
           "repository": "mattpocock/skills",
-          "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823"
+          "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777"
         },
         "gabrielGrecoSkills": {
           "source": "github",
@@ -202,12 +202,12 @@
     "claude": {
       "source": "npm",
       "package": "@anthropic-ai/claude-code",
-      "version": "2.1.330"
+      "version": "2.1.332"
     },
     "codex": {
       "source": "npm",
       "package": "@openai/codex",
-      "version": "0.171.0"
+      "version": "0.172.0"
     },
     "opencode": {
       "source": "npm",
@@ -217,7 +217,7 @@
     "gemini": {
       "source": "npm",
       "package": "@google/gemini-cli",
-      "version": "0.70.0"
+      "version": "0.71.1"
     }
   }
 }
