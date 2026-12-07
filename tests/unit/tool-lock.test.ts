@@ -194,7 +194,7 @@ describe("external tool lock", () => {
       "2e08b9177c07bb7249a8a2d1a6758e5db281d002",
     );
     expect(lock.tools.gsd.version).toBe("1.24.0");
-    expect(lock.tools.graphify.version).toBe("0.9.123");
+    expect(lock.tools.graphify.version).toBe("0.9.127");
     expect(lock.tools.agentBrowser).toEqual({
       source: "npm",
       package: "agent-browser",
@@ -203,12 +203,12 @@ describe("external tool lock", () => {
     expect(lock.tools.agentSkills.skillsCli).toEqual({
       source: "npm",
       package: "skills",
-      version: "1.9.1",
+      version: "1.10.1",
     });
     expect(lock.tools.agentSkills.repositories.mattPocockSkills).toEqual({
       source: "github",
       repository: "mattpocock/skills",
-      ref: "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      ref: "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
     });
     expect(lock.tools.agentSkills.bundles["planning-skills"].skills).toEqual([
       { repository: "mattPocockSkills", skill: "grill-me" },
@@ -234,7 +234,7 @@ describe("external tool lock", () => {
       },
     ]);
     expect(lock.tools.ariadne).toEqual(expectedAriadneLock);
-    expect(lock.runtimeClis.gemini.version).toBe("0.71.1");
+    expect(lock.runtimeClis.gemini.version).toBe("0.72.0");
   });
 
   it.each([
@@ -287,11 +287,11 @@ describe("external tool lock", () => {
     expect(formatNpmPackageSpec("@opengsd/gsd-core", "1.6.1")).toBe(
       "@opengsd/gsd-core@1.6.1",
     );
-    expect(formatNpmPackageSpec("@google/gemini-cli", "0.71.1")).toBe(
-      "@google/gemini-cli@0.71.1",
+    expect(formatNpmPackageSpec("@google/gemini-cli", "0.72.0")).toBe(
+      "@google/gemini-cli@0.72.0",
     );
-    expect(formatPythonPackageSpec("graphifyy", "0.9.123")).toBe(
-      "graphifyy==0.9.123",
+    expect(formatPythonPackageSpec("graphifyy", "0.9.127")).toBe(
+      "graphifyy==0.9.127",
     );
     expect(
       formatGithubPackageSpec(
@@ -316,7 +316,7 @@ describe("external tool lock", () => {
     expect(isMutableExternalSource("graphifyy")).toBe(true);
 
     expect(isMutableExternalSource("@opengsd/gsd-core@1.6.1")).toBe(false);
-    expect(isMutableExternalSource("graphifyy==0.9.123")).toBe(false);
+    expect(isMutableExternalSource("graphifyy==0.9.127")).toBe(false);
     expect(
       isMutableExternalSource(
         "github:JuliusBrussee/caveman#2e08b9177c07bb7249a8a2d1a6758e5db281d002",
@@ -331,8 +331,8 @@ describe("external tool lock", () => {
     expect(externalSourceIdentity("@opengsd/gsd-core@latest")).toBe(
       "@opengsd/gsd-core",
     );
-    expect(externalSourceIdentity("skills@1.9.1")).toBe("skills");
-    expect(externalSourceIdentity("graphifyy==0.9.123")).toBe("graphifyy");
+    expect(externalSourceIdentity("skills@1.10.1")).toBe("skills");
+    expect(externalSourceIdentity("graphifyy==0.9.127")).toBe("graphifyy");
     expect(
       externalSourceIdentity(
         "github:JuliusBrussee/caveman#2e08b9177c07bb7249a8a2d1a6758e5db281d002",
