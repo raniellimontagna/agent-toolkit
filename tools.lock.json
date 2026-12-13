@@ -31,7 +31,7 @@
     "graphify": {
       "source": "pypi",
       "package": "graphifyy",
-      "version": "0.9.123"
+      "version": "0.9.127"
     },
     "gsd": {
       "source": "npm",
@@ -48,7 +48,7 @@
       "skillsCli": {
         "source": "npm",
         "package": "skills",
-        "version": "1.9.1"
+        "version": "1.10.1"
       },
       "repositories": {
         "shadcnImprove": {
@@ -64,7 +64,7 @@
         "impeccable": {
           "source": "github",
           "repository": "pbakaus/impeccable",
-          "ref": "89dd7ea1627fa5a68fc528212293fa9e46ee8972"
+          "ref": "900b47e87d306230cf36efdabb8324bc9a5eb68a"
         },
         "webDesignGuidelines": {
           "source": "github",
@@ -74,17 +74,17 @@
         "reactDoctor": {
           "source": "github",
           "repository": "millionco/react-doctor",
-          "ref": "b6ba66ef427bf81995555e380eeba679f8b5d305"
+          "ref": "04648c5fbb38e45c3b8f252374ecaae65c241dac"
         },
         "remotionBestPractices": {
           "source": "github",
           "repository": "remotion-dev/skills",
-          "ref": "a3f4098a2afd0e13f6a6f8c8760e275f75457ea9"
+          "ref": "10b5cd071dbddba63e0cf14f651a0dea529eae53"
         },
         "mattPocockSkills": {
           "source": "github",
           "repository": "mattpocock/skills",
-          "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777"
+          "ref": "3e16bfae7f8810fc16e49adce5e7fe0773c79762"
         },
         "gabrielGrecoSkills": {
           "source": "github",
@@ -202,12 +202,12 @@
     "claude": {
       "source": "npm",
       "package": "@anthropic-ai/claude-code",
-      "version": "2.1.332"
+      "version": "2.1.337"
     },
     "codex": {
       "source": "npm",
       "package": "@openai/codex",
-      "version": "0.172.0"
+      "version": "0.174.0"
     },
     "opencode": {
       "source": "npm",
@@ -217,7 +217,7 @@
     "gemini": {
       "source": "npm",
       "package": "@google/gemini-cli",
-      "version": "0.71.1"
+      "version": "0.72.0"
     }
   }
 }
