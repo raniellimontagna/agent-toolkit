@@ -58,9 +58,9 @@
   "homepage": "https://github.com/raniellimontagna/agent-toolkit#readme",
   "license": "MIT",
   "devDependencies": {
-    "@biomejs/biome": "^2.6.10",
-    "@types/node": "^26.6.11",
-    "typescript": "^7.0.2",
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },
   "dependencies": {

@@ -7,7 +7,7 @@ blockExoticSubdeps: true
 packages:
   - "packages/*"
 overrides:
-  vite: ^8.1.6
+  vite: ^8.3.8
 auditConfig:
   ignoreGhsas:
     # picomatch <=4.0.7 ReDoS (high). Reaches only dev tooling (vitest > vite,

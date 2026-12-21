@@ -27,8 +27,7 @@ export type BundleInstallResult = {
 };
 
 type CheckoutResult =
-  | { ok: true; directory: string }
-  | { ok: false; reason: string };
+  { ok: true; directory: string } | { ok: false; reason: string };
 
 function checkoutRepository(
   repositoryId: string,

@@ -9,8 +9,7 @@ import type {
 } from "./types.js";
 
 type RuntimeVersionPolicy =
-  | { kind: "exact"; version: string }
-  | { kind: "minimum"; version: string };
+  { kind: "exact"; version: string } | { kind: "minimum"; version: string };
 
 export type RuntimeAdapterDefinition = {
   name: AriadneRuntimeName;

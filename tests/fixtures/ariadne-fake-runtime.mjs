@@ -23,10 +23,10 @@ fs.mkdirSync(path.dirname(logPath), { recursive: true });
 fs.appendFileSync(logPath, `${JSON.stringify({ runtime, args })}\n`, "utf8");
 
 const versions = {
-  claude: "2.1.337",
-  codex: "0.174.0",
+  claude: "2.1.353",
+  codex: "0.179.0",
   opencode: "1.19.6",
-  gemini: "0.72.0",
+  gemini: "0.74.1",
   antigravity: "1.1.8",
 };
 

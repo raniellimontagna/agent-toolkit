@@ -2,10 +2,7 @@ import type { RunResult } from "../../system.js";
 import type { AriadneRuntimeName, ProcessResult } from "../types.js";
 
 export type RuntimeDetectionState =
-  | "unavailable"
-  | "incompatible"
-  | "unverified"
-  | "healthy";
+  "unavailable" | "incompatible" | "unverified" | "healthy";
 
 export type AgentInvocation = {
   command: string;

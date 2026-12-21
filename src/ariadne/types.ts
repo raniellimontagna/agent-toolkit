@@ -25,10 +25,7 @@ export type AttemptFailure = {
 };
 
 export type AriadneOwnershipViolationChange =
-  | "head"
-  | "prd"
-  | "progress"
-  | "operational";
+  "head" | "prd" | "progress" | "operational";
 
 export type AriadneOwnershipViolation = {
   schemaVersion: 1;

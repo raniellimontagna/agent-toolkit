@@ -31,10 +31,10 @@ const commands: Record<AriadneRuntimeName, string> = {
 };
 
 const versions: Record<AriadneRuntimeName, string> = {
-  claude: "2.1.337",
-  codex: "0.174.0",
+  claude: "2.1.353",
+  codex: "0.179.0",
   opencode: "1.19.6",
-  gemini: "0.72.0",
+  gemini: "0.74.1",
   antigravity: "1.1.8",
 };
 
@@ -245,7 +245,7 @@ describe("runtime detection", () => {
     });
     expect(registry.claude.detect()).toMatchObject({
       state: "healthy",
-      version: "2.1.337",
+      version: "2.1.353",
     });
   });
 

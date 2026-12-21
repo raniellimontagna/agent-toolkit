@@ -31,24 +31,24 @@
     "graphify": {
       "source": "pypi",
       "package": "graphifyy",
-      "version": "0.9.127"
+      "version": "0.9.132"
     },
     "gsd": {
       "source": "npm",
       "package": "@opengsd/gsd-core",
-      "version": "1.24.0"
+      "version": "1.25.0"
     },
     "agentBrowser": {
       "source": "npm",
       "package": "agent-browser",
-      "version": "0.45.0"
+      "version": "0.45.1"
     },
     "agentSkills": {
       "source": "skills-cli",
       "skillsCli": {
         "source": "npm",
         "package": "skills",
-        "version": "1.10.1"
+        "version": "1.11.0"
       },
       "repositories": {
         "shadcnImprove": {
@@ -59,32 +59,32 @@
         "agentBrowser": {
           "source": "github",
           "repository": "vercel-labs/agent-browser",
-          "ref": "f0a98351ec920bd826b22c98dacf8414f04b9832"
+          "ref": "d0f06133e8e30f699c6ac7d435e4dd04c899beea"
         },
         "impeccable": {
           "source": "github",
           "repository": "pbakaus/impeccable",
-          "ref": "900b47e87d306230cf36efdabb8324bc9a5eb68a"
+          "ref": "ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f"
         },
         "webDesignGuidelines": {
           "source": "github",
           "repository": "vercel-labs/agent-skills",
-          "ref": "5a37a6329fbad3666c3207392a6a7c0110e92efb"
+          "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97"
         },
         "reactDoctor": {
           "source": "github",
           "repository": "millionco/react-doctor",
-          "ref": "04648c5fbb38e45c3b8f252374ecaae65c241dac"
+          "ref": "6477745de287cea9bae6aecf6d8847d280ba5ee3"
         },
         "remotionBestPractices": {
           "source": "github",
           "repository": "remotion-dev/skills",
-          "ref": "10b5cd071dbddba63e0cf14f651a0dea529eae53"
+          "ref": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a"
         },
         "mattPocockSkills": {
           "source": "github",
           "repository": "mattpocock/skills",
-          "ref": "3e16bfae7f8810fc16e49adce5e7fe0773c79762"
+          "ref": "6634aff3416b6cd9cc6ac825ab68349096ff35eb"
         },
         "gabrielGrecoSkills": {
           "source": "github",
@@ -202,12 +202,12 @@
     "claude": {
       "source": "npm",
       "package": "@anthropic-ai/claude-code",
-      "version": "2.1.337"
+      "version": "2.1.353"
     },
     "codex": {
       "source": "npm",
       "package": "@openai/codex",
-      "version": "0.174.0"
+      "version": "0.179.0"
     },
     "opencode": {
       "source": "npm",
@@ -217,7 +217,7 @@
     "gemini": {
       "source": "npm",
       "package": "@google/gemini-cli",
-      "version": "0.72.0"
+      "version": "0.74.1"
     }
   }
 }
