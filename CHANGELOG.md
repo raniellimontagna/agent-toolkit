@@ -15,6 +15,7 @@ The release entries below are based on Git tag ranges and npm publication metada
 
 ## [Unreleased]
 
+- Moved the pinned RTK from `v0.52.0` to `v1.4.0` and to its open source `rtk-oss` archives, with new checksums for every supported platform. `--rtk-only --repair` no longer downgrades a machine that already runs RTK 1.x.
 - Fixed the GSD install for Codex under Orca, whose per-account `CODEX_HOME` links `gsd-core`, `agents` and other directories back to `~/.codex` and made GSD refuse to write. When every top-level link resolves inside `~/.codex`, a global install now targets `~/.codex` itself, so the links stay in place and every account gets the same version ([#29](https://github.com/raniellimontagna/agent-toolkit/issues/29)).
 - Added the bundled `frontend/design/design-taste-frontend` skill, the official compact package of `Leonxlnx/taste-skill` v2.6.0 (MIT, asset checksum in its `NOTICE.md`). The compact package has no `Stop` hook. Its nested style guides are renamed from `SKILL.md` to `GUIDE.md` so that Codex lists one skill instead of eleven.
 - Removed the first-party `frontend/design/frontend-design` skill, also from the shared refs of `@ranimontagna/agent-skills`. It repeated Anthropic's official `frontend-design` plugin; use `design-taste-frontend` for new sites and `ui-ux-pro-max` for restrained interfaces. Existing installations keep their copy until it is deleted.

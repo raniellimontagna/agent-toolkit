@@ -183,12 +183,12 @@ describe("external tool lock", () => {
     const lock = loadToolLock(lockPath);
 
     expect(lock.version).toBe(1);
-    expect(lock.tools.rtk.tag).toBe("v0.52.0");
+    expect(lock.tools.rtk.tag).toBe("v1.4.0");
     expect(
-      lock.tools.rtk.assets["rtk-x86_64-unknown-linux-musl.tar.gz"],
+      lock.tools.rtk.assets["rtk-oss-x86_64-unknown-linux-musl.tar.gz"],
     ).toEqual({
       sha256:
-        "46765d4e570ccb3d759e95bcec11feb42fceed5ab2453eac8d787f81d4a0cdab",
+        "73a40ba6c7a1c4d2dc92f59976dfb043203e52d714d20efc906297a254a7a838",
     });
     expect(lock.tools.caveman.ref).toBe(
       "2e08b9177c07bb7249a8a2d1a6758e5db281d002",
@@ -301,8 +301,8 @@ describe("external tool lock", () => {
     ).toBe(
       "github:JuliusBrussee/caveman#2e08b9177c07bb7249a8a2d1a6758e5db281d002",
     );
-    expect(githubReleaseApiUrl("rtk-ai/rtk", "v0.52.0")).toBe(
-      "https://api.github.com/repos/rtk-ai/rtk/releases/tags/v0.52.0",
+    expect(githubReleaseApiUrl("rtk-ai/rtk", "v1.4.0")).toBe(
+      "https://api.github.com/repos/rtk-ai/rtk/releases/tags/v1.4.0",
     );
   });
 
