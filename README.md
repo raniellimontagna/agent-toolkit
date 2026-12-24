@@ -103,7 +103,7 @@ Current external sources:
 
 | Tool | Locked source |
 |---|---|
-| RTK | `rtk-ai/rtk@v0.52.0`, with a SHA-256 pin for every supported archive |
+| RTK | `rtk-ai/rtk@v1.4.0`, open source `rtk-oss` archives, with a SHA-256 pin for every supported archive |
 | Caveman | `JuliusBrussee/caveman@2e08b9177c07bb7249a8a2d1a6758e5db281d002` |
 | Graphify | `graphifyy==0.9.132` |
 | GSD | `@opengsd/gsd-core@1.25.0` |

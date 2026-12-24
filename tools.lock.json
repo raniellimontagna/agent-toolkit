@@ -4,22 +4,22 @@
     "rtk": {
       "source": "github-release",
       "repository": "rtk-ai/rtk",
-      "tag": "v0.52.0",
+      "tag": "v1.4.0",
       "assets": {
-        "rtk-aarch64-apple-darwin.tar.gz": {
-          "sha256": "49ac56bc5edd58ce0c03bf7cc137f8cf2a6253e7707b8236e07321ad66cdc043"
+        "rtk-oss-aarch64-apple-darwin.tar.gz": {
+          "sha256": "a8914701b8b7406924b48f2427e819c79fc6e0a56c7f4ef871301cf4fe1b56cc"
         },
-        "rtk-aarch64-unknown-linux-gnu.tar.gz": {
-          "sha256": "b1de881a0381f1f059ce9dbb0cfb97e0f94f22460965f39aaff77b2956024fa9"
+        "rtk-oss-aarch64-unknown-linux-gnu.tar.gz": {
+          "sha256": "3ee81b89d0e10da1f5de4bf9041763bf97f013ebaf6b09e7b0fa68b20dcd31a3"
         },
-        "rtk-x86_64-apple-darwin.tar.gz": {
-          "sha256": "81748ec5557b21965097531653fc5198bf734cdf240484816f6d9cfa9e816034"
+        "rtk-oss-x86_64-apple-darwin.tar.gz": {
+          "sha256": "30c5fb9f9a72008fc0b66788035157cce4d8ff27e8d48bc52ce135fdcc5a615e"
         },
-        "rtk-x86_64-pc-windows-msvc.zip": {
-          "sha256": "76055258f531830e7ae25c9152c2428ed9932533df4ad07ad74e684e25e1b125"
+        "rtk-oss-x86_64-pc-windows-msvc.zip": {
+          "sha256": "21b784caca5ade58b7db59ef91cd57d6ba453fe16f4416d47351526b0f65ae37"
         },
-        "rtk-x86_64-unknown-linux-musl.tar.gz": {
-          "sha256": "46765d4e570ccb3d759e95bcec11feb42fceed5ab2453eac8d787f81d4a0cdab"
+        "rtk-oss-x86_64-unknown-linux-musl.tar.gz": {
+          "sha256": "73a40ba6c7a1c4d2dc92f59976dfb043203e52d714d20efc906297a254a7a838"
         }
       }
     },

@@ -2205,7 +2205,7 @@ if ! grep -Fq -- "TOOLS_LOCK_PATH replaces the pinned tools.lock.json" <<<"$LOCK
   exit 1
 fi
 
-RTK_ASSET_NAME="$("$REAL_NODE" -e 'const p=process.platform,a=process.arch;const m={"linux:x64":"rtk-x86_64-unknown-linux-musl.tar.gz","linux:arm64":"rtk-aarch64-unknown-linux-gnu.tar.gz","darwin:arm64":"rtk-aarch64-apple-darwin.tar.gz","darwin:x64":"rtk-x86_64-apple-darwin.tar.gz"};console.log(m[`${p}:${a}`]||"")')"
+RTK_ASSET_NAME="$("$REAL_NODE" -e 'const p=process.platform,a=process.arch;const m={"linux:x64":"rtk-oss-x86_64-unknown-linux-musl.tar.gz","linux:arm64":"rtk-oss-aarch64-unknown-linux-gnu.tar.gz","darwin:arm64":"rtk-oss-aarch64-apple-darwin.tar.gz","darwin:x64":"rtk-oss-x86_64-apple-darwin.tar.gz"};console.log(m[`${p}:${a}`]||"")')"
 
 if [[ -z "$RTK_ASSET_NAME" ]]; then
   echo "Skipping RTK download scenario: unsupported test platform" >&2

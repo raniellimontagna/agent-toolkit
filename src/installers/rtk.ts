@@ -20,20 +20,21 @@ type RtkRelease = {
   }>;
 };
 
+// RTK 1.x ships several editions per platform; `rtk-oss` is the open source one.
 function detectRtkAsset(): string | null {
   const osName = process.platform;
   const arch = process.arch;
 
   if (osName === "linux" && arch === "x64")
-    return "rtk-x86_64-unknown-linux-musl.tar.gz";
+    return "rtk-oss-x86_64-unknown-linux-musl.tar.gz";
   if (osName === "linux" && arch === "arm64")
-    return "rtk-aarch64-unknown-linux-gnu.tar.gz";
+    return "rtk-oss-aarch64-unknown-linux-gnu.tar.gz";
   if (osName === "darwin" && arch === "arm64")
-    return "rtk-aarch64-apple-darwin.tar.gz";
+    return "rtk-oss-aarch64-apple-darwin.tar.gz";
   if (osName === "darwin" && arch === "x64")
-    return "rtk-x86_64-apple-darwin.tar.gz";
+    return "rtk-oss-x86_64-apple-darwin.tar.gz";
   if (osName === "win32" && arch === "x64")
-    return "rtk-x86_64-pc-windows-msvc.zip";
+    return "rtk-oss-x86_64-pc-windows-msvc.zip";
 
   return null;
 }
