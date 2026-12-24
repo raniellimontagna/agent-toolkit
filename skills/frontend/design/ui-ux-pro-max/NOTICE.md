@@ -3,7 +3,7 @@
 This skill was copied from Next Level Builder's UI/UX Pro Max Skill repository.
 
 - Source: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/ui-ux-pro-max
-- Source commit: 477bcb28c9812b385cb51a4605ddf30d7b2266e2
+- Source commit: dfb47a4fd6861a50da10e1591ea78d74fe583e1b
 - License: MIT
 - Copyright: Copyright (c) 2024 Next Level Builder
 

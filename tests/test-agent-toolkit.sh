@@ -4,6 +4,8 @@ set -euo pipefail
 # The test creates an isolated HOME. Remove host-level runtime config overrides
 # so each CLI invocation resolves its default paths beneath that temporary HOME.
 unset CODEX_HOME OPENCODE_CONFIG_DIR OPENCODE_CONFIG XDG_CONFIG_HOME
+# A personal exclusion list would drop skills the assertions below expect.
+unset SKILLS_EXCLUDE
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TMP_DIR="$(mktemp -d)"
@@ -1288,6 +1290,19 @@ if ! grep -Fq -- "media/brag-slim" <<<"$REPO_MEDIA_SKILLS_OUTPUT" || \
   grep -Fq -- "frontend/" <<<"$REPO_MEDIA_SKILLS_OUTPUT"; then
   echo "Expected media package to list only media skills" >&2
   echo "$REPO_MEDIA_SKILLS_OUTPUT" >&2
+  exit 1
+fi
+
+REPO_MARKETING_SKILLS_OUTPUT="$(
+  HOME="$TECH_SKILLS_HOME" \
+  PATH="$FAKE_BIN:/usr/bin:/bin" \
+  bash "$ROOT_DIR/setup-agent-toolkit.sh" --skills-list --skills-package marketing
+)"
+
+if ! grep -Fq -- "marketing/marketing" <<<"$REPO_MARKETING_SKILLS_OUTPUT" || \
+  grep -Fq -- "frontend/" <<<"$REPO_MARKETING_SKILLS_OUTPUT"; then
+  echo "Expected marketing package to list only marketing skills" >&2
+  echo "$REPO_MARKETING_SKILLS_OUTPUT" >&2
   exit 1
 fi
 

@@ -12,7 +12,7 @@ import { StyleSheet } from 'react-native-unistyles'
 
 ### StyleSheet.create(styles)
 
-Creates a reactive stylesheet. Returns an object with the same keys as your stylesheet, plus a `useVariants()` method. Each style value is a C++ proxy object.
+Creates a reactive stylesheet. Returns an object with the same keys as your stylesheet, plus a `useVariants()` method that returns the styles with the selected variants (use them, the Metro integration and `UnistylesPlugin` don't change `styles`). Each style value is a C++ proxy object.
 
 **Overload 1 — Static object:**
 ```tsx
@@ -54,7 +54,7 @@ const styles = StyleSheet.create(theme => ({
 
 Arguments must be serializable (strings, numbers, booleans, `null`, `undefined`, plain arrays/objects): they're stored in C++ and the function is re-run natively on theme/runtime changes. Functions are dropped (shifting the remaining arguments); `Date`, `Map`, `Set` and class instances become plain objects.
 
-`boxShadow` and `filter: [{ dropShadow }]` also accept CSS-like strings (e.g. `boxShadow: '0 2px 4px rgba(0, 0, 0, 0.2)'`), parsed on iOS/Android.
+`boxShadow` and `filter: [{ dropShadow }]` also accept CSS-like strings (e.g. `boxShadow: '0 2px 4px rgba(0, 0, 0, 0.2)'`), parsed on iOS/Android. `experimental_backgroundImage` / `backgroundImage` gradient strings follow theme changes on iOS since 3.6.0.
 
 ### StyleSheet.configure(config)
 
@@ -117,7 +117,7 @@ import { UnistylesRuntime } from 'react-native-unistyles'
 | Property | Type | Description |
 |----------|------|-------------|
 | `colorScheme` | `ColorScheme` (`'light' \| 'dark' \| 'unspecified'`) | OS color scheme |
-| `themeName` | `string \| undefined` | Current theme name (inside a `ScopedTheme` during render: the scoped name) |
+| `themeName` | `string \| undefined` | Current app theme name. Ignores `ScopedTheme` since 3.7.0, use `useUnistyles().rt.themeName` to read the scoped name |
 | `breakpoint` | `string \| undefined` | Current active breakpoint name |
 | `hasAdaptiveThemes` | `boolean` | Whether adaptive themes are enabled |
 | `screen` | `{ width: number, height: number }` | Screen dimensions (points on iOS, dp on Android; `window.innerWidth/innerHeight` on web) |
@@ -127,7 +127,7 @@ import { UnistylesRuntime } from 'react-native-unistyles'
 | `isLandscape` | `boolean` | Shorthand for landscape check |
 | `pixelRatio` | `number` | Device pixel ratio |
 | `fontScale` | `number` | User font scale preference |
-| `rtl` | `boolean` | Whether layout direction is RTL. Updates at runtime on Android (`I18nManager.forceRTL` / locale change) and web (`dir` on `<html>`); on iOS read at startup (restart required) |
+| `rtl` | `boolean` | Whether layout direction is RTL, same rule as React Native's `I18nManager.isRTL` (`forceRTL`, `allowRTL`, Android `supportsRtl`, the app's localizations on iOS). Updates at runtime on Android (`I18nManager.forceRTL` / `allowRTL` / locale change) and web (`dir` on `<html>`); on iOS read at startup (restart required) |
 | `contentSizeCategory` | `IOSContentSizeCategory \| AndroidContentSizeCategory \| WebContentSizeCategory` | Accessibility text size (`'web-unspecified'` on web) |
 | `breakpoints` | `UnistylesBreakpoints` | Registered breakpoints object |
 
@@ -384,7 +384,7 @@ Props are **mutually exclusive** — use only one:
 </ScopedTheme>
 ```
 
-The scoped theme is only known during render (no React Context): `UnistylesRuntime.themeName`, `useUnistyles`, `withUnistyles` and `useAnimatedTheme` respect it inside the subtree. With `Suspense`, put `ScopedTheme` inside the suspending component.
+Styles, `useUnistyles`, `withUnistyles` and `useAnimatedTheme` follow the closest `ScopedTheme`. `UnistylesRuntime.themeName` and `UnistylesRuntime.getTheme()` always return the app theme (since 3.7.0; before, `themeName` returned the scoped name only while the `ScopedTheme` rendered its children). With `Suspense`, put `ScopedTheme` inside the suspending component.
 
 ---
 
@@ -413,8 +413,8 @@ type ButtonVariants = UnistylesVariants<typeof styles>
 type Props = { title: string } & ButtonVariants
 
 const Button = ({ title, ...variants }: Props) => {
-  styles.useVariants(variants)
-  return <TouchableOpacity style={styles.button}><Text>{title}</Text></TouchableOpacity>
+  const variantStyles = styles.useVariants(variants)
+  return <TouchableOpacity style={variantStyles.button}><Text>{title}</Text></TouchableOpacity>
 }
 ```
 
@@ -508,7 +508,8 @@ const animatedStyle = useAnimatedStyle(() => ({
 Returns a derived `SharedValue<string>` with the variant's current color (`colorKey` must contain `color`/`Color`; the style must have `variants`, otherwise it throws). Use it inside `useAnimatedStyle`:
 
 ```tsx
-const color = useAnimatedVariantColor(styles.button, 'backgroundColor')
+const variantStyles = styles.useVariants({ state })
+const color = useAnimatedVariantColor(variantStyles.button, 'backgroundColor')
 const animatedStyle = useAnimatedStyle(() => ({
   backgroundColor: withTiming(color.value, { duration: 500 }),
 }))
@@ -540,13 +541,13 @@ Settings: `{ includeRNWStyles?: boolean }` (default `true`)
 
 ---
 
-## Native Components (Babel factories)
+## Native Components (component factories)
 
-The Babel plugin rewrites `react-native` imports in processed files to ref-borrowing factories (no extra views, no styling of their own) so C++ can update the native views:
+The Metro integration and `UnistylesPlugin` (when they resolve `react-native` imports, for every file including `node_modules`) or the deprecated Babel plugin (in processed files) swap `react-native` imports for ref-borrowing factories (no extra views, no styling of their own) so C++ can update the native views:
 
 ```tsx
-// what the plugin generates — you don't write this yourself
+// what the import resolves to — you don't write this yourself
 import { View } from 'react-native-unistyles/components/native/View'
 ```
 
-They are built with `createUnistylesElement(Component)` (exported from the root). On native, only the `style` prop is bound — use `withUnistyles` for `contentContainerStyle`.
+They are built with `createUnistylesElement(Component)` (exported from the root). On native, only the `style` prop is bound — use `withUnistyles` for `contentContainerStyle`. Since 3.6.0, views whose `style` holds no unistyle aren't linked at all (refs and styles pass through unchanged).

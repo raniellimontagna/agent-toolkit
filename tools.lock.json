@@ -90,6 +90,11 @@
           "source": "github",
           "repository": "gabrielgreco1/skills",
           "ref": "a3c2be7a844ffe8b0aa39c20f82dcbe776692757"
+        },
+        "marketingSkills": {
+          "source": "github",
+          "repository": "coreyhaines31/marketingskills",
+          "ref": "52e78c716af775e50b80f72025413872aa0b09b5"
         }
       },
       "bundles": {
