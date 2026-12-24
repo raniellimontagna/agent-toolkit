@@ -88,7 +88,7 @@ Tool-specific side effects live behind installer adapters:
 | [`installers/agent-skills.ts`](../src/installers/agent-skills.ts) | Fetch catalog repositories at pinned commits, contain skill roots, and invoke the pinned Agent Skills CLI. |
 | [`installers/caveman.ts`](../src/installers/caveman.ts) | Delegate selected supported runtimes to the pinned Caveman package. |
 | [`installers/graphify.ts`](../src/installers/graphify.ts) | Install the pinned Python package and invoke supported runtime integration commands. |
-| [`installers/gsd.ts`](../src/installers/gsd.ts) | Delegate selected supported runtimes and scope to the pinned GSD package. |
+| [`installers/gsd.ts`](../src/installers/gsd.ts) | Delegate selected supported runtimes and scope to the pinned GSD package; target `~/.codex` when `CODEX_HOME` only links into it. |
 | [`installers/rtk.ts`](../src/installers/rtk.ts) | Select, download, verify, install, and initialize the platform-specific RTK binary. |
 | [`installers/superpowers.ts`](../src/installers/superpowers.ts) | Invoke each supported runtime's native plugin or extension command. |
 

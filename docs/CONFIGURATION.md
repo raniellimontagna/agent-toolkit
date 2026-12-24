@@ -255,7 +255,7 @@ These variables are implemented integration points but are not printed in the sh
 | Variable | Accepted form | Default source | Purpose | Source identity effect |
 |---|---|---|---|---|
 | `CLAUDE_CONFIG_DIR` | Directory path | `~/.claude` | Replaces Claude Code's global configuration parent; `skills` is appended. | No; destination only. |
-| `CODEX_HOME` | Directory path | `~/.codex` | Replaces Codex CLI's global configuration parent; `skills` is appended. | No; destination only. |
+| `CODEX_HOME` | Directory path | `~/.codex` | Replaces Codex CLI's global configuration parent; `skills` is appended. When every top-level link in it resolves inside `~/.codex` (the Orca account layout), GSD is installed into `~/.codex` instead. | No; destination only. |
 | `OPENCODE_CONFIG_DIR` | Directory path | Next OpenCode precedence source | Highest-precedence OpenCode global configuration directory; `skills` is appended. | No; destination only. |
 | `OPENCODE_CONFIG` | File path | Next OpenCode precedence source | Its directory becomes the OpenCode configuration directory when `OPENCODE_CONFIG_DIR` is absent; the file is not read by Agent Toolkit. | No; destination only. |
 | `XDG_CONFIG_HOME` | Directory path | `~/.config` for the OpenCode fallback | Supplies the parent of `opencode/skills` when the two OpenCode-specific variables are absent. | No; destination only. |
