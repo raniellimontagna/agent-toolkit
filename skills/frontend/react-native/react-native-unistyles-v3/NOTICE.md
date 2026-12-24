@@ -3,7 +3,7 @@
 This skill is copied from Jacek Pudysz's public `jpudysz/react-native-unistyles` repository.
 
 - Source: https://github.com/jpudysz/react-native-unistyles/tree/main/skills/react-native-unistyles-v3
-- Imported from commit: `eef411b37335010860ed80f69aa674572b90e1bf`
+- Imported from commit: `a444dfdc2ee39da1e7f370cabac7e5d084432baf`
 - Upstream skill name: `react-native-unistyles-v3`
 - License: MIT, as declared by the upstream README and `packages/unistyles/package.json`
 - Copyright: Copyright (c) 2026 Jacek Pudysz

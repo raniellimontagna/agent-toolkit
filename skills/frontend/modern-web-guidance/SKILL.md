@@ -9,7 +9,7 @@ description: "Search tool for modern web development best practices. MANDATORY: 
 
 Search and retrieve standardized modern web best practices at the **start** of implementing or updating any web UI, CSS layout/animation, or client-side JS logic (dates/timezones, sanitization, performance, accessibility, UX fixes) before writing ad-hoc solutions or adding dependencies.
 
-Every command below runs the CLI at the pinned version `1.0.1` with `DISABLE_TELEMETRY=1`. Keep both: do not switch to `@latest` and do not drop the telemetry opt-out.
+Every command below runs the CLI at the pinned version `1.0.5` with `DISABLE_TELEMETRY=1`. Keep both: do not switch to `@latest` and do not drop the telemetry opt-out.
 
 ## Primary Workflow
 
@@ -21,20 +21,20 @@ Run `modern-web-guidance` directly with `npx` using a **2–5 word action-orient
 - **Example**: Search `"light dismiss dialog"` or `"responsive data table"`, **not** `"dialog"` (too terse), `"responsive table dark mode"` (compound — split into two searches), or `"close React settings modal on outside click"` (framework/app noise).
 
 ```sh
-DISABLE_TELEMETRY=1 npx -y modern-web-guidance@1.0.1 search "<query>" --skill-version 2026_11_10-47b4c80e
+DISABLE_TELEMETRY=1 npx -y modern-web-guidance@1.0.5 search "<query>" --skill-version 2026_12_03-43a3eefc
 ```
 
 > **Note**: Returns `[{ "id", "description" }, ...]`. Judge results by their `description` fields:
 > - **Match found**: Call `retrieve` directly—do not also run `list`.
-> - **Weak or empty results**: If `search` returns `[]` or unrelated descriptions, **rephrase `search` once** using the concrete HTML/CSS/UI component noun or synonym (e.g., `dialog`, `modal`, `popover`, `table`, `form`) before falling back to `list` (or use `list` once for broad UI audits).
+> - **Weak or empty results**: If `search` returns `[]` or unrelated descriptions, **rephrase `search` once** using the concrete HTML/CSS/UI component noun or synonym (e.g., `dialog`, `modal`, `popover`, `table`, `form`) before falling back to `list --categories` to see categories, then `list -c <name>` for a slice (or use `list` once for broad UI audits).
 > - **Topic not covered**: If no `description` matches after rephrasing, proceed without retrieving unrelated guides.
 
 ### Step 2. Retrieve Best Practices
 
-Once you have relevant `id`(s) from the search results, call `retrieve` to get the full guide(s)—including both specific use-case guides that match your task and any broader discipline guide (e.g., `html`, `css`, `forms`, `accessibility`, `color`, `performance`, `security`) that applies. You can pass multiple IDs separated by commas.
+Once you have relevant `id`(s) from the search results, call `retrieve` to get the full guide(s)—including both specific use-case guides that match your task and any broader discipline guide (e.g., `html`, `css`, `js`, `forms`, `accessibility`, `color`, `performance`, `security`) that applies. You can pass multiple IDs separated by commas.
 
 ```sh
-DISABLE_TELEMETRY=1 npx -y modern-web-guidance@1.0.1 retrieve "<id>"
+DISABLE_TELEMETRY=1 npx -y modern-web-guidance@1.0.5 retrieve "<id>"
 ```
 
 If `retrieve` saves large output (> 9.5 KB) to a temporary file to prevent truncation, read that file path in full using your file-reading tool (reading remaining line ranges if needed)—do not use `cat` or `head`.
@@ -57,7 +57,7 @@ When a retrieved guide shaped the code you deliver, name its `<id>` in one short
 > **Note**: `legacy-scan` scans for a curated subset (~20% of the guidance corpus).
 
 ```sh
-DISABLE_TELEMETRY=1 npx -y modern-web-guidance@1.0.1 legacy-scan <path> --json
+DISABLE_TELEMETRY=1 npx -y modern-web-guidance@1.0.5 legacy-scan <path> --json
 ```
 
 1. Scan: Run `legacy-scan <path> --json` to detect legacy web platform patterns across the project or directory.
@@ -68,9 +68,9 @@ DISABLE_TELEMETRY=1 npx -y modern-web-guidance@1.0.1 legacy-scan <path> --json
 
 ## Using npx / pnpx
 
-- **Pinned version**: Always call `modern-web-guidance@1.0.1`. The version, the `--skill-version` value and this file move together when the skill is refreshed from upstream.
+- **Pinned version**: Always call `modern-web-guidance@1.0.5`. The version, the `--skill-version` value and this file move together when the skill is refreshed from upstream.
 - **Telemetry**: Without `DISABLE_TELEMETRY=1` the CLI sends each search query, retrieved guide ID, OS and agent name to Google. Keep the prefix on every call. On Windows (`cmd` or PowerShell), set `DISABLE_TELEMETRY=1` in the environment before running `npx.cmd`.
-- **Runner & Permissions**: Prefer `pnpx` over `npx` if `pnpm` is available (`DISABLE_TELEMETRY=1 pnpx modern-web-guidance@1.0.1 …`; `pnpx` does not use `-y`); on Windows, use `npx.cmd`. When requesting tool permissions, allowlist the pinned command (`DISABLE_TELEMETRY=1 npx -y modern-web-guidance@1.0.1 *` or `DISABLE_TELEMETRY=1 pnpx modern-web-guidance@1.0.1 *`) specifically, never bare `npx *` or `pnpx *`.
+- **Runner & Permissions**: Prefer `pnpx` over `npx` if `pnpm` is available (`DISABLE_TELEMETRY=1 pnpx modern-web-guidance@1.0.5 …`; `pnpx` does not use `-y`); on Windows, use `npx.cmd`. When requesting tool permissions, allowlist the pinned command (`DISABLE_TELEMETRY=1 npx -y modern-web-guidance@1.0.5 *` or `DISABLE_TELEMETRY=1 pnpx modern-web-guidance@1.0.5 *`) specifically, never bare `npx *` or `pnpx *`.
 - **Sandboxes & Network**: The first run downloads the package, so it needs outbound network access. In sandboxed or approval-gated environments (e.g., Codex, Claude Code), **proactively request approval/allowlisting with network access BEFORE the first execution** to avoid timeouts, and set `NPM_CONFIG_CACHE=/tmp/npm-cache` if `~/.npm` is read-only. Search and retrieve run locally after that.
 - **Offline**: If the command hangs due to being offline, retry with `npx --offline …`.
 
