@@ -48,4 +48,4 @@ The playbooks live upstream in [`coreyhaines31/marketingskills`](https://github.
 
 ## When Another Skill Fits Better
 
-Use a toolkit skill first when it is installed and covers the deliverable: `seo-page` to build an SEO landing page, `revenue-centric-design` for SaaS product UX, `frontend-design` for the visual layer, `research-data-collection` for scraping, `brag-slim` or `motion-designer` for videos. Bring a playbook in for the message, offer or channel decision.
+Use a toolkit skill first when it is installed and covers the deliverable: `seo-page` to build an SEO landing page, `revenue-centric-design` for SaaS product UX, `design-taste-frontend` for the visual layer, `research-data-collection` for scraping, `brag-slim` or `motion-designer` for videos. Bring a playbook in for the message, offer or channel decision.

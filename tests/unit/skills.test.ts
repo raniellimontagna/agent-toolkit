@@ -79,7 +79,25 @@ describe("skill discovery", () => {
     );
 
     expect(repoRelativeSkillPaths).not.toContain("frontend/design/impeccable");
-    expect(repoRelativeSkillPaths).not.toContain("frontend/design/taste-skill");
+  });
+
+  it("bundles one skill entry per directory, without nested SKILL.md files", () => {
+    const repoSkillsRoot = path.join(process.cwd(), "skills");
+    state.customSkillsDir = repoSkillsRoot;
+
+    const nested = discoverSkillDirs().flatMap((skillDir) =>
+      fs
+        .readdirSync(skillDir, { recursive: true, encoding: "utf8" })
+        .filter((file) => path.basename(file) === "SKILL.md")
+        .filter((file) => file !== "SKILL.md")
+        .map((file) =>
+          path
+            .relative(repoSkillsRoot, path.join(skillDir, file))
+            .replace(/\\/g, "/"),
+        ),
+    );
+
+    expect(nested).toEqual([]);
   });
 
   it("discovers skills recursively and returns them sorted by repository path", () => {
