@@ -7,7 +7,6 @@ import { writeSkillsIndex } from "./skills-index.js";
 export const sharedSkillRefs = [
   "frontend/accessibility",
   "frontend/astro/astro-react-landing",
-  "frontend/design/frontend-design",
   "frontend/design/ui-ux-pro-max",
   "frontend/gsap/gsap-motion",
   "frontend/seo/seo-page",

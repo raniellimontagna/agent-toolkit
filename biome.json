@@ -45,7 +45,10 @@
       }
     },
     {
-      "includes": ["skills/security/security-audit/**"],
+      "includes": [
+        "skills/frontend/design/design-taste-frontend/**",
+        "skills/security/security-audit/**"
+      ],
       "formatter": {
         "enabled": false
       },

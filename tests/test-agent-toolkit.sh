@@ -1315,6 +1315,7 @@ REPO_FRONTEND_SKILLS_OUTPUT="$(
 for expected_frontend_skill in \
   "frontend/accessibility" \
   "frontend/astro/astro-developer" \
+  "frontend/design/design-taste-frontend" \
   "frontend/design/revenue-centric-design" \
   "frontend/design/ui-ux-pro-max" \
   "frontend/gsap/gsap-core" \
@@ -1449,6 +1450,11 @@ mkdir -p "$REPO_DESIGN_PROJECT"
 )
 
 for expected_design_file in \
+  "$REPO_DESIGN_PROJECT/.codex/skills/design-taste-frontend/SKILL.md" \
+  "$REPO_DESIGN_PROJECT/.codex/skills/design-taste-frontend/LICENSE" \
+  "$REPO_DESIGN_PROJECT/.codex/skills/design-taste-frontend/NOTICE.md" \
+  "$REPO_DESIGN_PROJECT/.codex/skills/design-taste-frontend/scripts/style.mjs" \
+  "$REPO_DESIGN_PROJECT/.codex/skills/design-taste-frontend/subskills/type/GUIDE.md" \
   "$REPO_DESIGN_PROJECT/.codex/skills/ui-ux-pro-max/scripts/search.py" \
   "$REPO_DESIGN_PROJECT/.codex/skills/ui-ux-pro-max/scripts/core.py" \
   "$REPO_DESIGN_PROJECT/.codex/skills/ui-ux-pro-max/data/styles.csv" \

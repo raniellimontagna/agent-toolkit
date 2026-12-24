@@ -37,6 +37,7 @@ The bundled first-party `marketing/marketing` skill is a router to the 53 playbo
 | [`devops/docker-patterns`](../skills/devops/docker-patterns/NOTICE.md) | [`affaan-m/ECC`](https://github.com/affaan-m/ECC), [`sickn33/antigravity-awesome-skills`](https://github.com/sickn33/antigravity-awesome-skills) | MIT |
 | [`frontend/accessibility`](../skills/frontend/accessibility/NOTICE.md) | [`affaan-m/ECC`](https://github.com/affaan-m/ECC) | MIT |
 | [`frontend/astro/astro-developer`](../skills/frontend/astro/astro-developer/NOTICE.md) | [`withastro/astro`](https://github.com/withastro/astro) | MIT |
+| [`frontend/design/design-taste-frontend`](../skills/frontend/design/design-taste-frontend/NOTICE.md) | [`Leonxlnx/taste-skill`](https://github.com/Leonxlnx/taste-skill) | MIT |
 | [`frontend/design/revenue-centric-design`](../skills/frontend/design/revenue-centric-design/NOTICE.md) | [`heliocosta-dev/revenue-centric-design`](https://github.com/heliocosta-dev/revenue-centric-design) | Source-available custom terms: attribution required, no gambling, betting or casino use |
 | [`frontend/design/ui-ux-pro-max`](../skills/frontend/design/ui-ux-pro-max/NOTICE.md) | [`nextlevelbuilder/ui-ux-pro-max-skill`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT |
 | [`frontend/modern-web-guidance`](../skills/frontend/modern-web-guidance/NOTICE.md) | [`GoogleChrome/modern-web-guidance`](https://github.com/GoogleChrome/modern-web-guidance) | Apache-2.0 (modified) |

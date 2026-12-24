@@ -12,7 +12,6 @@ This package intentionally has no runtime JavaScript dependencies.
 
 - `frontend/accessibility`
 - `frontend/astro/astro-react-landing`
-- `frontend/design/frontend-design`
 - `frontend/design/ui-ux-pro-max`
 - `frontend/gsap/gsap-motion`
 - `frontend/seo/seo-page`
