@@ -48,9 +48,14 @@ For a non-interactive install of the default tool set, combine `--all` with a ru
 npx -y @ranimontagna/agent-toolkit --all --codex
 ```
 
-`--all` selects RTK, Caveman, Superpowers, Graphify, GSD, Improve, Frontend Skills, Planning Skills, and bundled Custom Skills. Agent Browser is deliberately separate because it installs its pinned CLI, provisions Chrome for Testing, and copies its agent skill:
+`--all` selects RTK, Caveman, Graphify, Improve, Frontend Skills, Planning Skills, Research Skills, and bundled Custom Skills. Three tools are opt-in and need their own run:
+
+- **Superpowers** and **GSD** are full workflows that load in every session, so install them only where you use them. GSD accepts `--local` to stay inside one project.
+- **Agent Browser** installs its pinned CLI, provisions Chrome for Testing, and copies its agent skill.
 
 ```bash
+npx -y @ranimontagna/agent-toolkit --superpowers-only --claude
+npx -y @ranimontagna/agent-toolkit --gsd-only --claude --local
 npx -y @ranimontagna/agent-toolkit --agent-browser-only --codex
 ```
 

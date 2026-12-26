@@ -13,6 +13,7 @@ import {
   isRuntimeName,
   isToolName,
   normalizedSkillPackages,
+  selectDefaultTools,
   setAllRuntimes,
   setAllTools,
   splitList,
@@ -65,15 +66,13 @@ function valueOrCancel<T>(api: ClackMenuApi, value: unknown): T {
 }
 
 function selectTools(tools: string[]): void {
-  setAllTools(false);
   if (tools.length === 0) die("Select at least one tool.");
+  // "all" is the default set, so opt-in tools picked next to it are added.
+  if (tools.includes("all")) selectDefaultTools();
+  else setAllTools(false);
 
   for (const tool of tools) {
-    if (tool === "all") {
-      setAllTools(true);
-      state.tools["agent-browser"] = false;
-      return;
-    }
+    if (tool === "all") continue;
     if (!isToolName(tool)) die(`Unknown tool in menu selection: ${tool}`);
     state.tools[tool] = true;
   }
@@ -249,7 +248,11 @@ function applyMenuAnswers(answers: string[]): void {
 
 function toolOptions(status: InstallerStatus): ClackOption[] {
   return [
-    { value: "all", label: "All tools", hint: "full toolkit" },
+    {
+      value: "all",
+      label: "All tools",
+      hint: "every tool not marked opt-in",
+    },
     {
       value: "rtk",
       label: "RTK",
@@ -265,7 +268,7 @@ function toolOptions(status: InstallerStatus): ClackOption[] {
       label: "Superpowers",
       hint: detectionHint(
         status.tools.superpowers,
-        "planning and delivery workflows",
+        "opt-in, planning and delivery workflows",
       ),
     },
     {
@@ -276,7 +279,10 @@ function toolOptions(status: InstallerStatus): ClackOption[] {
     {
       value: "gsd",
       label: "GSD",
-      hint: detectionHint(status.tools.gsd, "phase-based project control"),
+      hint: detectionHint(
+        status.tools.gsd,
+        "opt-in, phase-based project control",
+      ),
     },
     {
       value: "improve",
@@ -291,7 +297,7 @@ function toolOptions(status: InstallerStatus): ClackOption[] {
       label: "Agent Browser",
       hint: detectionHint(
         status.tools["agent-browser"],
-        "browser automation with a separate Chrome setup",
+        "opt-in, browser automation with a separate Chrome setup",
       ),
     },
     {
@@ -507,7 +513,7 @@ async function showReadlineMenu(): Promise<void> {
     console.log("");
 
     const toolsAnswer = await rl.question(
-      "Tools to install [comma list: rtk,caveman,superpowers,graphify,gsd,improve,frontend-skills,planning-skills,research-skills,skills, or all]: ",
+      "Tools to install [comma list: rtk,caveman,graphify,improve,frontend-skills,planning-skills,research-skills,skills, or all; opt-in, not in all: superpowers,gsd,agent-browser]: ",
     );
     selectToolsFromAnswer(toolsAnswer);
 

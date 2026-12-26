@@ -7,14 +7,15 @@ Usage:
   agent-toolkit ariadne <command>
 
 Tools:
-  --all                 Install every tool without the menu
+  --all                 Install the default tools without the menu
+                        (not Superpowers, GSD or Agent Browser)
   --rtk-only            Install only RTK
   --caveman-only        Install only Caveman
-  --superpowers-only    Install only Superpowers
+  --superpowers-only    Install only Superpowers (opt-in)
   --graphify-only       Install only Graphify
-  --gsd-only            Install only GSD
+  --gsd-only            Install only GSD (opt-in; add --local for one project)
   --improve-only        Install only shadcn Improve
-  --agent-browser-only  Install only Agent Browser
+  --agent-browser-only  Install only Agent Browser (opt-in)
   --frontend-skills-only Install only third-party frontend skills
   --planning-skills-only Install only third-party planning skills
   --research-skills-only Install only third-party research and scraping skills

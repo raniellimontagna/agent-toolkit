@@ -2,10 +2,10 @@ import path from "node:path";
 import { die, warn } from "./logger.js";
 import {
   type RuntimeName,
+  selectDefaultTools,
   selectOnlyRuntime,
   selectOnlyTool,
   setAllRuntimes,
-  setAllTools,
   splitList,
   state,
   type ToolName,
@@ -41,8 +41,7 @@ export function parseArgs(argv: string[]): boolean {
     if (!arg) continue;
     switch (arg) {
       case "--all":
-        setAllTools(true);
-        state.tools["agent-browser"] = false;
+        selectDefaultTools();
         state.nonInteractive = true;
         break;
       case "--rtk-only":

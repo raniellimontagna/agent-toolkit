@@ -10,7 +10,7 @@ Agent Toolkit is a Node.js CLI for installing a pinned, reusable set of coding-a
 
 ## Features
 
-- One command installs the same tool set (RTK, Caveman, Superpowers, Graphify, GSD, third-party skill bundles and the bundled Custom Skills) into one or more agent runtimes.
+- One command installs the same tool set (RTK, Caveman, Graphify, third-party skill bundles and the bundled Custom Skills) into one or more agent runtimes.
 - Every external source is pinned in [`tools.lock.json`](tools.lock.json); mutable or re-identified sources are rejected unless you opt in.
 - Interactive menu or fully non-interactive flags, with global or project-local (`--local`) scope.
 - `--dry-run` prints the install plan first, `--doctor` reports what is installed, and `--repair` / `--uninstall` work from a manifest of the installed Custom Skills.
@@ -26,7 +26,7 @@ Agent Toolkit is a Node.js CLI for installing a pinned, reusable set of coding-a
 npx -y @ranimontagna/agent-toolkit --all --codex
 ```
 
-`--all` installs the default tool set. Agent Browser remains a separate opt-in because it also provisions Chrome for Testing. See [Getting Started](docs/GETTING-STARTED.md) for interactive setup, project-local installs, and selective skill examples.
+`--all` installs the default tool set. Superpowers, GSD and Agent Browser are opt-in and need their own `--*-only` run. See [Getting Started](docs/GETTING-STARTED.md) for interactive setup, project-local installs, and selective skill examples.
 
 To start an Ariadne autonomous coding loop inside a Git repository:
 
@@ -64,8 +64,10 @@ Run `npx -y @ranimontagna/agent-toolkit --help` for every flag and environment v
 
 | Selection | CLI form | What it targets |
 |---|---|---|
-| Default tool set | `--all` | RTK, Caveman, Superpowers, Graphify, GSD, Improve, Frontend Skills, Planning Skills, and bundled Custom Skills |
-| Agent Browser | `--agent-browser-only` | The pinned browser automation CLI, Chrome for Testing, and its matching agent skill; intentionally excluded from `--all` |
+| Default tool set | `--all` | RTK, Caveman, Graphify, Improve, Frontend Skills, Planning Skills, Research Skills, and bundled Custom Skills |
+| Superpowers | `--superpowers-only` | Planning, TDD and delivery workflows; opt-in, excluded from `--all` |
+| GSD | `--gsd-only`, usually with `--local` | Phase-based project control; opt-in, excluded from `--all` |
+| Agent Browser | `--agent-browser-only` | The pinned browser automation CLI, Chrome for Testing, and its matching agent skill; opt-in, excluded from `--all` |
 | Claude Code | `--claude` | Claude Code plugins and skills |
 | Codex CLI | `--codex` | Codex plugins, skills, and local automation |
 | OpenCode | `--opencode` | OpenCode skills and package-driven tools |

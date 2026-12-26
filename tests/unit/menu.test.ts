@@ -87,7 +87,7 @@ afterEach(() => {
 });
 
 describe("clack menu", () => {
-  it("keeps Agent Browser out of the interactive all-tools selection", async () => {
+  it("keeps the opt-in tools out of the interactive all-tools selection", async () => {
     const clack: ClackFake = {
       intro: vi.fn(),
       outro: vi.fn(),
@@ -105,7 +105,32 @@ describe("clack menu", () => {
     await runClackMenu(clack);
 
     expect(state.tools["agent-browser"]).toBe(false);
+    expect(state.tools.superpowers).toBe(false);
+    expect(state.tools.gsd).toBe(false);
     expect(state.tools.rtk).toBe(true);
+  });
+
+  it("adds an opt-in tool picked together with all tools", async () => {
+    const clack: ClackFake = {
+      intro: vi.fn(),
+      outro: vi.fn(),
+      cancel: vi.fn(),
+      isCancel: vi.fn(() => false),
+      multiselect: vi
+        .fn()
+        .mockResolvedValueOnce(["all", "gsd"])
+        .mockResolvedValueOnce(["codex"])
+        .mockResolvedValueOnce(["all"]),
+      select: vi.fn().mockResolvedValue("global"),
+      confirm: vi.fn().mockResolvedValueOnce(false).mockResolvedValueOnce(true),
+    };
+
+    await runClackMenu(clack);
+
+    expect(state.tools.gsd).toBe(true);
+    expect(state.tools.rtk).toBe(true);
+    expect(state.tools.superpowers).toBe(false);
+    expect(state.tools["agent-browser"]).toBe(false);
   });
 
   it("applies visual prompt selections to installer state", async () => {

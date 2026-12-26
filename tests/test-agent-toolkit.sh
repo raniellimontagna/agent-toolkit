@@ -684,6 +684,26 @@ if grep -Fq -- "agent-browser@" "$NPM_LOG" || grep -Fxq -- "install" "$AGENT_BRO
   exit 1
 fi
 
+if grep -Fq -- "@opengsd/gsd-core" "$NPM_LOG"; then
+  echo "GSD must remain excluded from --all" >&2
+  cat "$NPM_LOG" >&2
+  exit 1
+fi
+
+if grep -Fqs -- "superpowers" "$CLAUDE_LOG" "$CODEX_LOG" "$GEMINI_LOG"; then
+  echo "Superpowers must remain excluded from --all" >&2
+  cat "$CLAUDE_LOG" "$CODEX_LOG" "$GEMINI_LOG" >&2
+  exit 1
+fi
+
+for opt_in_flag in "--gsd-only" "--superpowers-only"; do
+  HOME="$HOME_DIR" \
+  XDG_CONFIG_HOME="$HOME_DIR/.config" \
+  CLAUDE_CONFIG_DIR="$HOME_DIR/.claude" \
+  PATH="$FAKE_BIN:/usr/bin:/bin" \
+  bash "$ROOT_DIR/setup-agent-toolkit.sh" "$opt_in_flag" --all-runtimes >/dev/null
+done
+
 if ! grep -Fxq -- "-y github:JuliusBrussee/caveman#2e08b9177c07bb7249a8a2d1a6758e5db281d002 --only claude --only codex --only opencode --only gemini --minimal --non-interactive" "$NPM_LOG"; then
   echo "Expected Caveman installer to target Claude, Codex, OpenCode and Gemini" >&2
   cat "$NPM_LOG" >&2
