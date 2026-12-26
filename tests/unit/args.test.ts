@@ -1,6 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { parseArgs } from "../../src/args.js";
-import { runtimeNames, state, toolNames } from "../../src/state.js";
+import {
+  optInToolNames,
+  runtimeNames,
+  state,
+  toolNames,
+} from "../../src/state.js";
 
 let originalState: {
   tools: typeof state.tools;
@@ -54,14 +59,23 @@ afterEach(() => {
 });
 
 describe("argument parsing for operational commands", () => {
-  it("keeps Agent Browser out of --all and selects it explicitly", () => {
-    expect(parseArgs(["--all"])).toBe(true);
-    expect(state.tools["agent-browser"]).toBe(false);
+  it("keeps the opt-in tools out of --all", () => {
+    expect([...optInToolNames]).toEqual([
+      "superpowers",
+      "gsd",
+      "agent-browser",
+    ]);
 
-    expect(parseArgs(["--agent-browser-only"])).toBe(true);
-    expect(state.tools["agent-browser"]).toBe(true);
+    expect(parseArgs(["--all"])).toBe(true);
     for (const tool of toolNames) {
-      if (tool !== "agent-browser") expect(state.tools[tool]).toBe(false);
+      expect(state.tools[tool]).toBe(!optInToolNames.includes(tool));
+    }
+  });
+
+  it.each([...optInToolNames])("selects %s explicitly", (optIn) => {
+    expect(parseArgs([`--${optIn}-only`])).toBe(true);
+    for (const tool of toolNames) {
+      expect(state.tools[tool]).toBe(tool === optIn);
     }
   });
 

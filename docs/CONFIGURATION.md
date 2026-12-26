@@ -15,7 +15,7 @@ Arguments are applied from left to right. Put the broad selector before its excl
 - `--json` only changes operations that implement machine-readable output. Currently those are `--doctor`/`--status` and `--update-lock`; it does not convert normal installation, dry-run, skill-list, audit, repair, or uninstall output to JSON.
 - Avoid combining independent operation flags. If combined, early-return operations are checked in this order: skill list, skill audit, lock update, and Doctor. Manifest-backed uninstall runs before a normal dry-run; `--uninstall --dry-run` therefore previews removal instead of printing an install plan.
 
-Without a noninteractive selector, the installer opens its menu. The initial noninteractive state enables every standard tool except Agent Browser and enables all five runtimes; a bare tool or runtime selector narrows its respective set.
+Without a noninteractive selector, the installer opens its menu. The initial noninteractive state enables every tool except the opt-in ones (Superpowers, GSD and Agent Browser) and enables all five runtimes; a bare tool or runtime selector narrows its respective set.
 
 ## Command-Line Options
 
@@ -32,12 +32,12 @@ Every option is long-form except the documented `-h` help alias.
 
 | Flag | Effect |
 |---|---|
-| `--all` | Select all standard tools without the menu. Agent Browser remains excluded and requires `--agent-browser-only`. |
+| `--all` | Select the default tools without the menu. Superpowers, GSD and Agent Browser are opt-in: they stay excluded and need their own `--*-only` run. |
 | `--rtk-only` | Select only RTK. |
 | `--caveman-only` | Select only Caveman. |
-| `--superpowers-only` | Select only Superpowers. |
+| `--superpowers-only` | Select only Superpowers. This is its explicit opt-in path. |
 | `--graphify-only` | Select only Graphify. |
-| `--gsd-only` | Select only GSD. |
+| `--gsd-only` | Select only GSD. This is its explicit opt-in path; add `--local` to install it in a single project. |
 | `--improve-only` | Select only shadcn Improve. |
 | `--agent-browser-only` | Select only Agent Browser. This is its explicit opt-in path. |
 | `--frontend-skills-only` | Select only the pinned third-party frontend skill bundle. |
@@ -46,9 +46,9 @@ Every option is long-form except the documented `-h` help alias.
 | `--skills-only` | Select only Custom Skills discovered below the configured skills source directory. |
 | `--no-rtk` | Exclude RTK from the current tool selection. |
 | `--no-caveman` | Exclude Caveman from the current tool selection. |
-| `--no-superpowers` | Exclude Superpowers from the current tool selection. |
+| `--no-superpowers` | Exclude Superpowers. It is already excluded from the default and `--all` selections. |
 | `--no-graphify` | Exclude Graphify from the current tool selection. |
-| `--no-gsd` | Exclude GSD from the current tool selection. |
+| `--no-gsd` | Exclude GSD. It is already excluded from the default and `--all` selections. |
 | `--no-improve` | Exclude shadcn Improve from the current tool selection. |
 | `--no-agent-browser` | Exclude Agent Browser. It is already excluded from the default and `--all` selections. |
 | `--no-frontend-skills` | Exclude the third-party frontend skill bundle. |

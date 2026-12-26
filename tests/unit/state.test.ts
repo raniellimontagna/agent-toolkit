@@ -1,7 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { normalizeScope, splitList, state } from "../../src/state.js";
+import {
+  normalizeScope,
+  optInToolNames,
+  splitList,
+  state,
+  toolNames,
+} from "../../src/state.js";
 
 describe("state helpers", () => {
+  it("starts without the opt-in tools, so a bare runtime flag skips them", () => {
+    for (const tool of toolNames) {
+      expect(state.tools[tool]).toBe(!optInToolNames.includes(tool));
+    }
+  });
+
   it("splits comma lists into normalized lowercase values", () => {
     expect(splitList(" React, backend/node ,, GO ")).toEqual([
       "react",

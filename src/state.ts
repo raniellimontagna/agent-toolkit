@@ -25,6 +25,14 @@ export const toolNames = [
 
 export type ToolName = (typeof toolNames)[number];
 
+// Installed only when named: `--all`, the menu's "All tools" and a run without
+// a tool selector leave them out.
+export const optInToolNames: readonly ToolName[] = [
+  "superpowers",
+  "gsd",
+  "agent-browser",
+];
+
 export const runtimeNames = [
   "claude",
   "codex",
@@ -191,9 +199,9 @@ export const state: State = {
   tools: {
     rtk: true,
     caveman: true,
-    superpowers: true,
+    superpowers: false,
     graphify: true,
-    gsd: true,
+    gsd: false,
     improve: true,
     "agent-browser": false,
     "frontend-skills": true,
@@ -238,6 +246,11 @@ export const runtimeMeta: Record<RuntimeName, RuntimeMeta> = {
 
 export function setAllTools(value: boolean): void {
   for (const key of toolNames) state.tools[key] = value;
+}
+
+export function selectDefaultTools(): void {
+  setAllTools(true);
+  for (const key of optInToolNames) state.tools[key] = false;
 }
 
 export function selectOnlyTool(tool: ToolName): void {
