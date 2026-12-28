@@ -107,11 +107,11 @@ Current external sources:
 |---|---|
 | RTK | `rtk-ai/rtk@v1.4.0`, open source `rtk-oss` archives, with a SHA-256 pin for every supported archive |
 | Caveman | `JuliusBrussee/caveman@2e08b9177c07bb7249a8a2d1a6758e5db281d002` |
-| Graphify | `graphifyy==0.9.132` |
+| Graphify | `graphifyy==0.9.134` |
 | GSD | `@opengsd/gsd-core@1.25.0` |
 | Agent Browser | `agent-browser@0.45.1` |
-| Agent Skills CLI | `skills@1.11.0`, with each source repository pinned to a full commit |
-| Runtime CLIs | `@anthropic-ai/claude-code@2.1.353`, `@openai/codex@0.179.0`, `opencode-ai@1.19.6`, and `@google/gemini-cli@0.74.1` |
+| Agent Skills CLI | `skills@1.12.2`, with each source repository pinned to a full commit |
+| Runtime CLIs | `@anthropic-ai/claude-code@2.1.358`, `@openai/codex@0.180.0`, `opencode-ai@1.19.6`, and `@google/gemini-cli@0.74.1` |
 | Ariadne adaptation provenance | `snarktank/ralph@6c53cb0b831ebe8739c6a003e22af14902d8b0b5`, with reviewed SHA-256 values for the MIT license and both adapted source skills |
 
 The Agent Skills catalog exposes these locked bundle IDs and skill names:

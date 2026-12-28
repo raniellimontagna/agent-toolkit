@@ -185,8 +185,8 @@ the pre-runtime certified ref and `HEAD`.
 
 | Ariadne runtime | Version contract | Headless permission mode |
 |---|---|---|
-| Claude Code (`claude`) | exactly `2.1.353` | `--print --dangerously-skip-permissions` |
-| Codex CLI (`codex`) | exactly `0.179.0` | `exec --dangerously-bypass-approvals-and-sandbox --ephemeral` |
+| Claude Code (`claude`) | exactly `2.1.358` | `--print --dangerously-skip-permissions` |
+| Codex CLI (`codex`) | exactly `0.180.0` | `exec --dangerously-bypass-approvals-and-sandbox --ephemeral` |
 | OpenCode (`opencode`) | exactly `1.19.6` | `run --auto` |
 | Gemini CLI (`gemini`) | exactly `0.74.1` | `--approval-mode yolo --skip-trust` |
 | Antigravity CLI (`agy`) | minimum `1.1.8` | `--print --dangerously-skip-permissions` |
